@@ -1,0 +1,59 @@
+<br>
+<% if @admin %>
+  <%= link_to "Ingresar factura", new_factura_path %>
+<% end %>
+<h2>Listado de todos los pagos</h2>
+<% if @admin || @todas_consulta  %>
+  <% @empresas.each do |empresa| %>
+    <%= link_to empresa.nombre, facturas_path(empresa_id: empresa.id), class: "btn-primery" %>
+  <% end %>
+  <%= link_to "Ver todos", '/reportes/rep1', class: "btn btn-secondary" %>
+<% end %>
+
+<table class='tabla-con-lineas' id="datatable">
+  <thead>
+    <tr>
+      <th>Empresa</th>
+      <th>Número Fact</th>
+      <th> Descripción</th>
+      <th> Estado</th>
+      <th>Fecha Emisión</th>
+      <th>Total</th>
+      <th>Fecha Pago</th>
+      <th>Número doc pago</th>
+      <th>Valor pago</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @empresas.each do |empresa| %>
+    <% empresa.facturas.each do |factura| %>
+    <% factura.pagos.each do |pago| %>
+      <tr>
+        <td> <%= empresa.nombre %> </td>
+        <td> <%= factura.numero %> </td>
+        <td> <%= factura.descripcion %></td>
+        <td> <%= factura.estado %></td>
+        <td><%= factura.fechaemisionformato %></td>
+        <td><%= number_to_currency(factura.total, unit: "Q.") %></td>
+        <td><%= pago.fecha %></td>
+        <td><%= pago.numero %></td>
+        <td><%= number_to_currency(pago.monto, unit: "Q.") %></td>
+        <td> <%= link_to 'Ver Fact.', factura_path(factura) %>&nbsp;&nbsp;&nbsp
+          <% if @admin %>
+            <%= link_to 'Registrar Pago', new_factura_pago_path(factura) %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+    <% end %>
+    <% end %>
+  </tbody>
+</table>
+<% if @admin %>
+  <%= link_to "Ingresar factura", new_factura_path %>
+<% end %>
+
+
+
+

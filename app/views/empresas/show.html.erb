@@ -1,0 +1,18 @@
+<p style="color: green"><%= notice %></p>
+<%= render @empresa %>
+
+<div>
+  <% if @admin %>
+  <%= link_to "Edit this empresa", edit_empresa_path(@empresa) %> |
+  <% end %>
+<%#= link_to "Back to empresas", empresas_path %>
+<%= link_to "Back to empresas", empresas_index1_path(opcion: session[:empresa]) %>
+
+<br>
+<br>
+<br>
+<br>
+  <% if @admin %>
+  <%= button_to "Eliminar esta empresa", @empresa, method: :delete %>
+<% end %>
+</div>

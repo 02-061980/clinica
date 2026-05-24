@@ -1,0 +1,15 @@
+<% content_for :title, "Paciente" %>
+
+<h1>Paciente</h1>
+
+<%= render "form", paciente: @paciente %>
+
+<br>
+
+<div>
+
+  <%= link_to pacientes_path, class: "btn btn-primary" do %>
+    <i class="fa-solid fa-bed"></i> Ver a todos los pacientes
+  <% end %>
+
+</div>

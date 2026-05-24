@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @usuario %>
+
+<div>
+  <%= link_to "Edit this usuario", edit_usuario_path(@usuario) %> |
+  <%= link_to "Back to usuarios", usuarios_path %>
+  <br>
+  <br>
+  <%= button_to "Eliminar este Registro", @usuario, method: :delete %>
+</div>

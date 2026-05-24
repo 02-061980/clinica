@@ -1,0 +1,81 @@
+<h3>Factura</h3>
+<table class='tabla-con-lineas' id="datatable">
+  <thead>
+    <tr>
+      <th>Empresa</th>   
+      <th>Cliente de</th> 
+      <th>Fact. Num.</th> 
+      <th>Emitida por</th>
+      <th>Fech. Emisión</th>    
+      <th>Total Fact.</th>    
+      <th>Estado</th>    
+      <th>Descripción</th>    
+      
+      <th>Acción</td>    
+     
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><%= @factura.empresa.nombre %></td>
+      <td><%= @factura.empresa.clientede %></td>
+      <td><%= @factura.numero %></td>
+      <td><%= @factura.origen %></td>
+      <td><%= @factura.fechaEmis %></td>
+      <td><%= number_to_currency(@factura.total, unit: "Q.") %></td>
+      <td><%= @factura.estado %></td>
+      <td><%= @factura.descripcion %></td>
+  
+      <td><%= link_to "Modificar esta factura", edit_factura_path(@factura) %></td>
+    
+    </tr>
+  </tbody>
+</table>
+
+
+<h3>Pagos registrados</h3>
+<table class='tabla-con-lineas' id="datatable2">
+  <thead>
+  <tr>
+    <th>Fecha</th>
+    <th>Número</th>
+    <th>Monto</th>
+      <% if @admin %>
+    <th>Acción</th>
+    <% end %>
+  </tr>
+  </thead>
+  <tbody>
+  <% @factura.pagos.each do |pago| %>
+    <tr>
+      <td><%= pago.fecha %></td>
+      <td><%= pago.numero %></td>
+      <td><%= number_to_currency(pago.monto, unit: "Q.") %></td>
+      <% if @admin %>
+      <td><%= link_to "Modificar este pago", edit_pago_path(pago.id) %></td>
+      <% end %>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<div>
+  <br>
+      <% if @admin %>
+<%= link_to 'Registrar nuevo pago', new_factura_pago_path(@factura), class: 'btn btn-primary' %> |
+<% end %>
+
+  <%= link_to "Ver listado facturas", facturas_indexy_path %> 
+
+
+  <br>
+  <br>
+  <br>
+<div>
+      <% if @admin %>
+  <%= button_to "Eliminar esta factura", @factura, method: :delete %>
+  <% end %>
+</div>
+
+
+

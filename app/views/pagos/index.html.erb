@@ -1,0 +1,10 @@
+<h1>Reporte de Pagos por Empresa y Factura</h1>
+<br/>
+ 
+  <% Array(@empresas1).each do |empresa| %> 
+    <%= link_to empresa.nombre, pagos_path(empresa_id: empresa.id), class: "btn-primery" %>&nbsp;&nbsp;&nbsp;
+  <% end %>
+
+<%= render 'pagos' %>
+
+    

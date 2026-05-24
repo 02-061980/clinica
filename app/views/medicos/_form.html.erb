@@ -1,0 +1,42 @@
+<%= form_with(model: medico) do |form| %>
+  <% if medico.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(medico.errors.count, "error evitó") %> que este médico se grabara:</h2>
+
+      <ul>
+        <% medico.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="col-8">
+    <div>
+      <%= form.label :nombre, style: "display: block" %>
+      <%= form.text_field :nombre, class: "form-control", placeholder: "Ingrese nombre" %>
+    </div>
+
+    <div>
+      <%= form.label :direccion, "Dirección", style: "display: block" %>
+      <%= form.text_field :direccion, class: "form-control", placeholder: "Ingrese dirección"  %>
+    </div>
+
+    <div>
+      <%= form.label :telefono, "Teléfono", style: "display: block" %>
+      <%= form.text_field :telefono, class: "form-control", placeholder: "Ingrese teléfono"  %>
+    </div>
+
+    <div>
+      <%= form.label :correo, "Correo electrónico", style: "display: block" %>
+      <%= form.text_field :correo, class: "form-control", placeholder: "Ingrese correo electrónico"  %>
+    </div>
+
+    <br/>
+    <div>
+      <%= form.button type: "submit", class: "btn btn-success d-flex align-items-center gap-2" do %>
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Guardar</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

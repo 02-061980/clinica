@@ -1,0 +1,12 @@
+<% content_for :title, "New factura" %>
+
+<h1>New factura</h1>
+
+<%= render "form", factura: @factura %>
+
+<br>
+
+<div>
+  <%= link_to "Ver Todas las Facturas ", facturas_indexy_path if Usuario.find(session[:usuario_id]).permisos.to_s.include? "facturas,index" rescue nil %> &nbsp;&nbsp;&nbsp;
+  <%#= link_to "Back to facturas", facturas_path %>
+</div>

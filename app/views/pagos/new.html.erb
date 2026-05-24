@@ -1,0 +1,39 @@
+<h2>Registrar Pago</h2>
+<p><strong>Empresa:</strong>&nbsp;&nbsp;&nbsp;<%= @factura.empresa.nombre %></p>
+<p>Factura Número&nbsp;&nbsp;&nbsp;<%= @factura.numero %></p>
+<p><strong>Saldo pendiente:</strong> <%= number_to_currency((@factura.total - @factura.total_pagado), unit: "Q.") %></p>
+
+<%= form_with model: [@factura, @pago], local: true do |f| %>
+  <div>
+    <%= f.label :numero, "Numero Boleta:" %>
+    <%= f.text_field :numero %>
+    <br>
+    <br>
+  </div>
+  
+  <div>
+    <%= f.label :monto, "Monto del pago" %>
+    <%= f.number_field :monto, step: 0.01, min: 0.01, max: (@factura.total - @factura.total_pagado) %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= f.label :fecha, "Fecha del pago" %>
+    <%= f.date_select :fecha %>
+    <br>
+    <br>
+  </div>
+
+  <%= f.submit "Guardar Pago", class: 'btn btn-success' %>
+    <br>
+    <br>
+<% end %>
+
+<%= link_to 'Volver a la factura', factura_path(@factura), class: 'btn btn-secondary' %>
+
+
+
+
+
+

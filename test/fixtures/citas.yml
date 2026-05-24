@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  paciente_id: 1
+  medico_id: 1
+  fecha: 2026-05-09 22:27:18
+  diagnostico: MyText
+  cita_id: 1
+
+two:
+  paciente_id: 1
+  medico_id: 1
+  fecha: 2026-05-09 22:27:18
+  diagnostico: MyText
+  cita_id: 1

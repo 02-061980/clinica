@@ -1,0 +1,23 @@
+<h1>UsuarioEmpresas#new</h1>
+<p>Find me in app/views/usuario_empresas/new.html.erb</p>
+<!-- app/views/usuario_empresas/new.html.erb -->
+
+<h1>Asignar Usuario a Empresa</h1>
+
+<%= form_with(model: @usuario_empresa, local: true) do |form| %>
+
+  <div>
+    <%= form.label :usuario_id, "Usuario" %>
+    <%= form.collection_select :usuario_id, Usuario.all, :id, :nombre, prompt: "Selecciona un usuario" %>
+  </div>
+
+  <div>
+    <%= form.label :empresa_id, "Empresa" %>
+    <%= form.collection_select :empresa_id, Empresa.all, :id, :nombre, prompt: "Selecciona una empresa" %>
+  </div>
+
+  <div>
+    <%= form.submit "Guardar" %>
+  </div>
+
+<% end %>

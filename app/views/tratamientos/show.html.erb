@@ -1,0 +1,15 @@
+<h5>Tratamientos</h5>
+<p style="color: green"><%= notice %></p>
+
+<div id="<%= dom_id @tratamiento %>">
+  <p>
+    <strong>Cita:</strong>
+    <%= l @tratamiento.cita.fecha %>
+  </p>
+
+  <p>
+    <strong>Proveedor:</strong>
+    <%= @tratamiento.proveedor.nombre %>
+  </p>
+
+</div>

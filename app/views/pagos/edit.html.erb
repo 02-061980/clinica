@@ -1,0 +1,37 @@
+<%= form_with(model: @pago) do |form| %>
+
+  <div>
+    <br>
+    <br>
+    <br>
+    <%= @pago.factura.empresa.nombre %>
+    <br>
+    <p>Factura: <%= @pago.factura.numero %></p>
+    <br>
+  </div>
+  <div>
+     <%= form.label :monto, "Monto del pago" %>
+    <%= form.number_field :monto, step: 0.01, min: 0.01 %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.label :numero, style: "display: block" %>
+    <%= form.text_field :numero %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.label :fecha, style: "display: block" %>
+    <%= form.date_field :fecha %>
+  </div>
+
+  <div>
+    <br>
+    <br>
+    <br>
+    <%= form.submit "Actualizar" %>
+  </div>
+<% end %>

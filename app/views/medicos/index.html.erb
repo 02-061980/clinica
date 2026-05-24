@@ -1,0 +1,76 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Médicos" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="titulo">Médicos</h2>
+
+  <%= link_to new_medico_path, class:"btn btn-primary" do %>
+    <i class="fa-solid fa-plus"></i> Nuevo
+  <% end %>
+</div>
+
+<div id="medicos">
+  <div class="table-responsive">
+    <table id="tablaMedicos" class="table table-hover table-bordered align-middle">
+      <thead>
+        <tr>
+          <th class="text-center align-middle">Nombre</th>
+          <th class="text-center align-middle">Dirección</th>
+          <th class="text-center align-middle">Teléfono</th>
+          <th class="text-center align-middle">Correo</th>
+          <th class="text-center align-middle">Estado</th>
+          <th class="text-center align-middle">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @medicos.each do |medico| %>
+          <tr>
+            <td><%= link_to medico.nombre, medico%> </td>
+            <td><%= medico.direccion%> </td>
+            <td><%= medico.telefono%> </td>
+            <td><%= medico.correo%> </td>
+            <td align="center">
+              <span class="badge bg-success">Activo</span>
+            </td>
+            <td class="text-center align-middle">
+              <div class="d-flex gap-2 align-items-center justify-content-center">
+                <%= link_to medico, class: "btn btn-success btn-sm",title: "Ver detalle del registro."  do %>
+                  <i class="fa-solid fa-eye">
+                  </i>
+                <% end %>
+
+                <%= link_to edit_medico_path(medico), class: "btn btn-warning btn-sm tooltip-edit", title: "Actualizar datos del registro." do %>
+                  <i class="fa-solid fa-pen">
+                  </i>
+                <% end %>
+
+                <%= button_to medico, method: :delete, class: "btn btn-danger btn-smi tooltip-delete", title:"Eliminar el registro con confirmación previa.",data: { turbo_confirm: "¿Está seguro que desea borrar este registro?" } do %>
+                  <i class="fa-solid fa-trash">
+                  </i>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+<script>
+  $(document).ready(function () {
+
+    $('#tablaMedicos').DataTable({
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json'
+      },
+      responsive: true,
+      pageLength: 5
+    });
+
+  });
+</script>

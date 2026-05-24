@@ -1,0 +1,69 @@
+<%= form_with(model: factura) do |form| %>
+  <% if factura.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(factura.errors.count, "error") %> prohibited this factura from being saved:</h2>
+
+      <ul>
+        <% factura.errors.each do |error| %> 
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :empresa_id, style: "display: block" %>
+  <%= form.collection_select :empresa_id, Empresa.all.order(nombre: :asc), :id, :nombre %>
+  <%#= form.collection_select :empresa_id, @empresas, :id, :nombre %>
+  
+    <br>
+    <br>
+  </div>
+   <%= form.label :origen, style: "display: block" %>
+   <%= form.select :origen, Factura.origenes.keys %>
+    <%#= form.text_field :cliente %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.label :numero, style: "display: block" %>
+    <%= form.text_field :numero %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.label :fechaEmis, "Fecha Emision" %>
+    <%= form.date_select :fechaEmis %>
+    <br>
+    <br>
+  </div>
+  <div>
+    <%= form.label :descripción, style: "display: block" %>
+    <%= form.text_field :descripcion %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.label :total, style: "display: block" %>
+    <%= form.text_field :total %>
+    <br>
+    <br>
+  </div>
+
+
+  <div>
+    <%= form.label :estado %>
+    <%= form.select :estado, options_for_select([["Pendiente", "pendiente"], ["Pagado", "pagado"], ["Anulada", "anulada"], ["Parcial", "parcial"], ["Otro", "otro"], ["No se utilizo", "no se utilizo"]], factura.estado) %>
+    <br>
+    <br>
+  </div>
+
+  <div>
+    <%= form.submit "Grabar los datos" %>
+  </div>
+<% end %>
+
+
+

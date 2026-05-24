@@ -1,0 +1,43 @@
+./controllers/pagos_controller.rb:        format.html { render :edit, status: :unprocessable_entity }
+./controllers/pagos_controller.rb:      render :new, status: :unprocessable_entity
+./controllers/passwords_controller.rb:        render :edit, status: :unprocessable_entity
+./controllers/passwords_controller.rb:      render :edit, status: :unprocessable_entity
+./controllers/usuarios_controller.rb:        format.json { render :show, status: :created, location: @usuario }
+./controllers/usuarios_controller.rb:        format.html { render :new, status: :unprocessable_entity }
+./controllers/usuarios_controller.rb:        format.json { render json: @usuario.errors, status: :unprocessable_entity }
+./controllers/usuarios_controller.rb:        format.json { render :show, status: :ok, location: @usuario }
+./controllers/usuarios_controller.rb:        format.html { render :edit, status: :unprocessable_entity }
+./controllers/usuarios_controller.rb:        format.json { render json: @usuario.errors, status: :unprocessable_entity }
+./controllers/menu_controller.rb:        render "menu/menu2"
+./controllers/sessions_controller.rb:      render :new
+./controllers/facturas_controller.rb:        format.json { render :show, status: :created, location: @factura }
+./controllers/facturas_controller.rb:        format.html { render :new, status: :unprocessable_entity }
+./controllers/facturas_controller.rb:        format.json { render json: @factura.errors, status: :unprocessable_entity }
+./controllers/facturas_controller.rb:        format.json { render :show, status: :ok, location: @factura }
+./controllers/facturas_controller.rb:        format.html { render :edit, status: :unprocessable_entity }
+./controllers/facturas_controller.rb:        format.json { render json: @factura.errors, status: :unprocessable_entity }
+./controllers/empresas_controller.rb:        format.json { render :show, status: :created, location: @empresa }
+./controllers/empresas_controller.rb:        format.html { render :new, status: :unprocessable_entity }
+./controllers/empresas_controller.rb:        format.json { render json: @empresa.errors, status: :unprocessable_entity }
+./controllers/empresas_controller.rb:        format.json { render :show, status: :ok, location: @empresa }
+./controllers/empresas_controller.rb:        format.html { render :edit, status: :unprocessable_entity }
+./controllers/empresas_controller.rb:        format.json { render json: @empresa.errors, status: :unprocessable_entity }
+./views/usuarios/index.html.erb:    <%= render usuario %>
+./views/usuarios/edit.html.erb:<%= render "form", usuario: @usuario %>
+./views/usuarios/show.html.erb:<%= render @usuario %>
+./views/usuarios/new.html.erb:<%= render "form", usuario: @usuario %>
+./views/empresas/index.html.erb:  <%= render 'una_empresa' %>
+./views/empresas/index1.html.erb:  <%#= render 'una_empresa' %>
+./views/empresas/edit.html.erb:<%= render "form", empresa: @empresa %> 
+./views/empresas/show.html.erb:<%= render @empresa %>
+./views/empresas/new.html.erb:<%= render "form", empresa: @empresa %>
+./views/facturas/_todas_facturas.html.erb:<%= render 'todas_facturas' %>
+./views/facturas/index.html.erb:<%#= render 'index1' %>
+./views/facturas/index.html.erb:<%#= render 'index2' %>
+./views/facturas/index.html.erb:<%= render 'index3' %>
+./views/facturas/edit.html.erb:<%= render "form", factura: @factura %>
+./views/facturas/new.html.erb:<%= render "form", factura: @factura %>
+./views/facturas/indexy.html.erb:<%#= render 'index1' %>
+./views/facturas/indexy.html.erb:<%#= render 'index2' %>
+./views/facturas/indexy.html.erb:<%= render 'index3y' %>
+./views/pagos/index.html.erb:<%= render 'pagos' %>

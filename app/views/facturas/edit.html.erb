@@ -1,0 +1,12 @@
+<% content_for :title, "Modificando factura" %>
+
+<h1>Modificando factura</h1>
+
+<%= render "form", factura: @factura %>
+
+<br>
+
+<div>
+  <%= link_to "Mostrar esta factura", @factura %>&nbsp;&nbsp;&nbsp; 
+  <%= link_to "Listado de facturas", facturas_path %>
+</div>

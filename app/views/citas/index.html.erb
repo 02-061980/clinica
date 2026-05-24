@@ -1,0 +1,82 @@
+
+
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Citas" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="titulo">Citas</h2>
+
+  <%= link_to new_cita_path, class:"btn btn-primary" do %>
+    <i class="fa-solid fa-plus"></i> Nuevo
+  <% end %>
+</div>
+
+<div id="citas">
+  <div class="table-responsive">
+    <table id="tablaCitas" class="table table-hover table-bordered align-middle">
+      <thead>
+        <tr>
+          <th class="text-center align-middle">Paciente</th>
+          <th class="text-center align-middle">Médico</th>
+          <th class="text-center align-middle">Fecha/Hora</th>
+          <th class="text-center align-middle">Diagnóstico / Anotaciones</th>
+          <th class="text-center align-middle">Estado</th>
+          <th class="text-center align-middle">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @citas.each do |cita| %>
+          <tr>
+            <td><%= link_to cita.paciente.nombre, cita.paciente%> </td>
+            <td><%= link_to cita.medico.nombre, cita.medico%> </td>
+            <td><%= link_to l(cita.fecha), cita%> </td>
+            <td><%= cita.diagnostico%> </td>
+            <td align="center">
+              <% if cita.fecha < Time.now %>
+                <span class="badge bg-secondary">Vencida</span>
+              <% else %>
+                <span class="badge bg-success">Programada</span>
+              <% end %>
+            </td>
+            <td class="text-center align-middle">
+              <div class="d-flex gap-2 align-items-center justify-content-center">
+                <%= link_to cita, class: "btn btn-success btn-sm",title: "Ver detalle del registro."  do %>
+                  <i class="fa-solid fa-eye">
+                  </i>
+                <% end %>
+
+                <%= link_to edit_cita_path(cita), class: "btn btn-warning btn-sm tooltip-edit", title: "Actualizar datos del registro." do %>
+                  <i class="fa-solid fa-pen">
+                  </i>
+                <% end %>
+
+                <%= button_to cita, method: :delete, class: "btn btn-danger btn-smi tooltip-delete", title:"Eliminar el registro con confirmación previa.",data: { turbo_confirm: "¿Está seguro que desea borrar este registro?" } do %>
+                  <i class="fa-solid fa-trash">
+                  </i>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+<script>
+  $(document).ready(function () {
+
+    $('#tablaCitas').DataTable({
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json'
+      },
+      responsive: true,
+      pageLength: 5
+    });
+
+  });
+</script>

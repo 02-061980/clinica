@@ -1,0 +1,41 @@
+<%= form_with(model: cita) do |form| %>
+  <% if cita.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(cita.errors.count, "error evitó") %> que este cita se grabara:</h2>
+
+      <ul>
+        <% cita.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="col-8">
+    <div>
+      <%= form.label :paciente_id, style: "display: block" %>
+      <%= form.collection_select  :paciente_id, Paciente.all,:id,:nombre, {prompt: "Seleccione paciente"}, {class:"form-select"} %>
+    </div>
+
+    <div>
+      <%= form.label :medico_id, "Médico", style: "display: block"%>
+      <%= form.collection_select  :medico_id, Medico.all,:id,:nombre, {prompt: "Seleccione médico"}, {class:"form-select"} %>
+    </div>
+
+    <div>
+      <%= form.label :fecha, style: "display: block" %>
+      <%= form.datetime_field :fecha, class:"form-control"  %>
+    </div>
+
+    <div>
+      <%= form.label :diagnostico, "Diagnóstico / Anotaciones", style: "display: block" %>
+      <%= form.textarea :diagnostico, class:"form-control"  %>
+    </div>
+    <br/>
+    <div>
+      <%= form.button type: "submit", class: "btn btn-success d-flex align-items-center gap-2" do %>
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Guardar</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,32 @@
+<%= form_with(model: tratamiento) do |form| %>
+  <% if tratamiento.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(tratamiento.errors.count, "error") %> prohibited this tratamiento from being saved:</h2>
+
+      <ul>
+        <% tratamiento.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :cita_id, style: "display: block" %>
+    <%= form.collection_select  :cita_id, Cita.all,:id,:fecha, prompt: "Cita anterior" %>
+  </div>
+
+  <div>
+    <%= form.label :proveedor_id, style: "display: block" %>
+    <%= form.collection_select  :proveedor_id, Proveedor.all,:id,:nombre %>
+  </div>
+  <div>
+    <%= form.label :descripcion, style: "display: block" %>
+    <%= form.text_area  :descripcion %>
+  </div>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

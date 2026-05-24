@@ -1,0 +1,46 @@
+<%= form_with(model: proveedor) do |form| %>
+  <% if proveedor.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(proveedor.errors.count, "error evitó") %> que este proveedor se grabara:</h2>
+
+      <ul>
+        <% proveedor.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="col-8">
+    <div>
+      <%= form.label :tipo, style: "display: block" %>
+      <%= form.select :tipo, Proveedor.tipo_hash, {prompt:"Seleccione tipo"}, {class: "form-select form-select-lg mb-3"}%>
+    </div>
+    <div>
+      <%= form.label :nombre, style: "display: block" %>
+      <%= form.text_field :nombre, class: "form-control", placeholder: "Ingrese nombre" %>
+    </div>
+
+    <div>
+      <%= form.label :direccion, "Dirección", style: "display: block" %>
+      <%= form.text_field :direccion, class: "form-control", placeholder: "Ingrese dirección"  %>
+    </div>
+
+    <div>
+      <%= form.label :telefono, "Teléfono", style: "display: block" %>
+      <%= form.text_field :telefono, class: "form-control", placeholder: "Ingrese teléfono"  %>
+    </div>
+
+    <div>
+      <%= form.label :correo, "Correo electrónico", style: "display: block" %>
+      <%= form.text_field :correo, class: "form-control", placeholder: "Ingrese correo electrónico"  %>
+    </div>
+
+    <br/>
+    <div>
+      <%= form.button type: "submit", class: "btn btn-success d-flex align-items-center gap-2" do %>
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Guardar</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

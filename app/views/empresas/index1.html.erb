@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+<br/>
+
+
+<% content_for :title, "Empresas" %>
+
+<%# if @una_consulta %>
+  <%#= render 'una_empresa' %>
+<%# else %>
+<h1>Empresas</h1>
+
+<!-- <div id="empresas"> -->
+  
+  <div>
+    <table class='tabla-con-lineas' id="datatable2">
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>Nombre</th>
+      <th>Nit</th>
+      <th>Cliente de:</th>
+      <th>Acción</th>
+    </tr>
+    </thead>
+    <tbody>
+  <% @empresas.each do |empresa| %>
+    <tr>
+      <td> <%= empresa.id %></td>
+      <td> <%= empresa.nombre %></td>
+      <td> <%= empresa.nit %></td>
+      <td> <%= empresa.clientede %></td>
+      <td> <%= link_to "Show this empresa", empresa %></td>
+    </tr> 
+  <% end %>
+  </tbody>
+  </table>
+</div>
+<%# if @admin %>
+<%= link_to "Agregar nueva empresa", new_empresa_path %>
+  <%# end %>
+  <%# end %>
+

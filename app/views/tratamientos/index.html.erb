@@ -1,0 +1,66 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Tratamientos" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="titulo">Tratamientos</h2>
+
+  <%= link_to new_tratamiento_path, class:"btn btn-primary" do %>
+    <i class="fa-solid fa-plus"></i> Nuevo
+  <% end %>
+</div>
+
+<div id="tratamientos">
+  <div class="table-responsive">
+    <table id="tablaTratamientos" class="table table-hover table-bordered align-middle">
+      <thead>
+        <tr>
+          <th class="text-center align-middle">Cita</th>
+          <th class="text-center align-middle">Proveedor</th>
+          <th class="text-center align-middle">Descripción</th>
+          <th class="text-center align-middle">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @tratamientos.each do |tratamiento| %>
+          <tr>
+            <td><%= link_to l(tratamiento.cita.fecha), tratamiento.cita%> </td>
+            <td><%= link_to tratamiento.proveedor.nombre, tratamiento.proveedor%> </td>
+            <td><%= tratamiento.descripcion%> </td>
+            <td class="text-center align-middle">
+              <div class="d-flex gap-2 align-items-center justify-content-center">
+
+                <%= link_to edit_tratamiento_path(tratamiento), class: "btn btn-warning btn-sm tooltip-edit", title: "Actualizar datos del registro." do %>
+                  <i class="fa-solid fa-pen">
+                  </i>
+                <% end %>
+
+                <%= button_to tratamiento, method: :delete, class: "btn btn-danger btn-smi tooltip-delete", title:"Eliminar el registro con confirmación previa.",data: { turbo_confirm: "¿Está seguro que desea borrar este registro?" } do %>
+                  <i class="fa-solid fa-trash">
+                  </i>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+<script>
+  $(document).ready(function () {
+
+    $('#tablaTratamientos').DataTable({
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json'
+      },
+      responsive: true,
+      pageLength: 5
+    });
+
+  });
+</script>

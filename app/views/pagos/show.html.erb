@@ -1,0 +1,45 @@
+<div>
+  <table class='tabla-con-lineas'>
+    <thead>
+      <tr>
+        <th>Empresa</th>
+        <th>Factura</th>
+        <th>Valor Pago</th>
+        <th>Fecha Pago</th>
+        <th>Num. Doc. Pago</th>
+        <%# if @empresa %>
+        <%#=  %>
+        <%# else %>
+        <th>Acción</th>
+        <%# end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td> <%= @pago.factura.empresa.nombre %> </td>
+        <td> <%= @pago.factura.numero %></td>
+        <td> <%= number_to_currency(@pago.monto, unit: "Q.") %></td>
+     <!--   <td> <%#= @pago.fecha %></td> -->
+        <td> <%= @pago.fecha_formateada %></td>
+        <td> <%= @pago.numero %></td>
+        <%# if @empresa %>
+        <%#=  %>
+        <%# else %>
+        <td> <%= link_to "Modificar este pago", edit_pago_url %></td>
+        <%# end %>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<br>
+<br>
+<br>
+<br>
+<div>
+        <% if @empresa %>
+        <%=  %>
+        <% else %>
+               <%= button_to "Eliminar este pago", @pago, method: :delete %>
+               <% end %>
+       </div>
+

@@ -1,0 +1,34 @@
+<h1>Cambiar contraseña</h1>
+
+<%= form_with model: current_user, url: password_path, local: true do |form| %>
+  <% if current_user.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(current_user.errors.count, "error") %> impidieron guardar:</h2>
+      <ul>
+        <% current_user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :current_password, "Contraseña actual" %><br>
+    <%= form.password_field :current_password %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Nueva contraseña" %><br>
+    <%= form.password_field :password %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirmar nueva contraseña" %><br>
+    <%= form.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= form.submit "Actualizar contraseña" %>
+  </div>
+<% end %>
+

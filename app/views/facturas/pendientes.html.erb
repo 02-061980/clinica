@@ -1,0 +1,59 @@
+<br/>
+
+<br/>
+<h2>Listado de Facturas Pendientes de Pago</h2> 
+
+  <%= link_to "Ingresar factura", new_factura_path %> 
+  <br>
+ 
+  <% @empresas.each do |empresa| %>
+    <%= link_to empresa.nombre, pendientes_facturas_path(empresa_id: empresa.id), class: "btn-primery" %>&nbsp;&nbsp;&nbsp;
+  <% end %>
+  <%#= link_to "Ver todas", pendientes_facturas_path, class: "btn btn-secondary" %>
+
+<table class='tabla-con-lineas' id="datatable2"> 
+  <thead>
+    <tr>
+      <th>Empresa</th>
+      <th>Cliente de</th>
+      <th>Días</th>
+      <th>Número</th>
+      <th>Emitida por</th>
+      <th> Descripción</th> 
+      <th>Fecha Emisión</th> 
+      <th>Total</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+      <% @facturas.each do |factura| %>
+        <tr>
+          <td> <%= factura.empresa.nombre %></td>
+          <td> <%= factura.empresa.clientede %></td>
+          <td> <%= dias_entre_hoy(factura.fechaEmis) %></td>
+          <td> <%= factura.numero %></td>
+          <td> <%= factura.origen %></td>
+          <td> <%= factura.descripcion %></td>
+          <td><%= formato_fecha(factura.fechaEmis) %></td>
+          <td><%= moneda_gt(factura.total) %></td>
+          <td><%= factura.estado %></td>
+          <td> <%= link_to 'Ver', factura_path(factura) %>
+            <%= link_to 'Registrar Pago', new_factura_pago_path(factura) %></td>
+        </tr>
+<% end %>
+  </tbody> 
+<tr> 
+  <td colspan="4"></td>
+  <td> Total Pendiente </td>
+  <td><%= number_to_currency(@total_pendiente, unit: "Q.") %></td> 
+  <tr>
+    <td colspan="4"></td>
+    <td> Total Iva </td>
+    <td><%= number_to_currency(@total_iva, unit: "Q.") %></td>
+  </tr>
+</tr> 
+</table>
+<% if @admin  %>
+  <%= link_to "Ingresar factura", new_factura_path %>
+<% end %>

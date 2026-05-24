@@ -1,0 +1,13 @@
+<% content_for :title, "New empresa" %>
+
+<h1>New empresa</h1>
+
+<%= render "form", empresa: @empresa %>
+
+<br>
+
+<div>
+   <%= link_to "Empresas", empresas_index1_path if Usuario.find(session[:usuario_id]).permisos.to_s.include? "empresas,index1" rescue nil%>&nbsp;&nbsp;&nbsp;
+    
+  <%#= link_to "Back to empresas", empresas_path %>
+</div>

@@ -1,0 +1,39 @@
+<% Array(@empresas).each do |empresa| %> 
+<h1> <%= empresa.nombre %> </h1>
+<table class="tabla-con-lineas" id="">
+  <thead>
+    <tr>
+      <th>Empresa</th>
+      <th>Factura</th>
+      <th>Descripcion</th>
+      <th>Fecha Emisión</th>
+      <th>Estado Factura</th>
+      <th>Total Factura</th>
+      <th>Fecha Pago</th>
+      <th>Valor Pago</th>
+      <th>Doc Pago</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+      <%# @pagos.sort_by(&:empresa).each do |pago| %>  <!-- esta declaracion funciona porque  en el modelo de pagos se coloco: has_one :empresa, through: :factura  -->
+      <% empresa.pagos.each do |pago| %>
+        <tr>
+          <td><%= pago.empresa.nombre %></td>   <!-- esta declaracion funciona porque  en el modelo de pagos se coloco: has_one :empresa, through: :factura  -->
+          <!-- <td><%#= r.factura.empresa.nombre %></td> -->
+          <td><%= pago.factura.numero %></td>
+          <td><%= pago.factura.descripcion %></td>
+          <td><%= formato_fecha(pago.factura.fechaEmis) %></td>
+          <td><%= pago.factura.estado %></td>
+          <td><%= moneda_gt(pago.factura.total) %></td>
+          <td><%= formato_fecha(pago.fecha) %></td>
+          <td><%= moneda_gt(pago.monto) %></td>
+          <td><%= pago.numero %></td>
+          <td> <%= link_to "Ver este pago", "/pagos/#{pago.id}" %> </td>
+        </tr>
+      <% end %>
+  </tbody>
+</table>
+<% end %>
+<%#= empresa.pagos.count %>
+

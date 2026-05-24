@@ -1,0 +1,164 @@
+es:
+  hello: "Hola"
+
+  app:
+    name: "Clínica"
+
+  menu:
+    home: "Inicio"
+    users: "Usuarios"
+    patients: "Pacientes"
+    settings: "Configuración"
+    logout: "Cerrar sesión"
+    login: "Iniciar sesión"
+
+  actions:
+    new: "Nuevo"
+    create: "Crear"
+    edit: "Editar"
+    update: "Actualizar"
+    delete: "Eliminar"
+    save: "Guardar"
+    cancel: "Cancelar"
+    search: "Buscar"
+    show: "Ver"
+    back: "Regresar"
+    confirm: "¿Está seguro?"
+    view_patient: "Ver paciente"
+    view_all_patients: "Ver todos los pacientes"
+
+  activerecord:
+    models:
+      user: "Usuario"
+      patient: "Paciente"
+
+    attributes:
+      user:
+        name: "Nombre"
+        email: "Correo electrónico"
+        password: "Contraseña"
+        created_at: "Fecha de creación"
+        updated_at: "Fecha de actualización"
+
+      patient:
+        first_name: "Nombre"
+        last_name: "Apellido"
+        age: "Edad"
+        gender: "Género"
+        phone: "Teléfono"
+        address: "Dirección"
+
+    errors:
+      messages:
+        blank: "no puede estar vacío"
+        taken: "ya está en uso"
+        invalid: "no es válido"
+        too_short: "es demasiado corto"
+        too_long: "es demasiado largo"
+        required: "es obligatorio"
+
+  errors:
+    format: "%{attribute} %{message}"
+
+    messages:
+      not_saved:
+        one: "No se pudo guardar 1 error"
+        other: "No se pudieron guardar %{count} errores"
+
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d de %B de %Y"
+
+    day_names:
+      - Domingo
+      - Lunes
+      - Martes
+      - Miércoles
+      - Jueves
+      - Viernes
+      - Sábado
+
+    abbr_day_names:
+      - Dom
+      - Lun
+      - Mar
+      - Mié
+      - Jue
+      - Vie
+      - Sáb
+
+    month_names:
+      -
+      - Enero
+      - Febrero
+      - Marzo
+      - Abril
+      - Mayo
+      - Junio
+      - Julio
+      - Agosto
+      - Septiembre
+      - Octubre
+      - Noviembre
+      - Diciembre
+
+    abbr_month_names:
+      -
+      - Ene
+      - Feb
+      - Mar
+      - Abr
+      - May
+      - Jun
+      - Jul
+      - Ago
+      - Sep
+      - Oct
+      - Nov
+      - Dic
+
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%d de %B de %Y %H:%M"
+
+    am: "AM"
+    pm: "PM"
+
+  number:
+    currency:
+      format:
+        unit: "Q"
+        precision: 2
+        separator: "."
+        delimiter: ","
+        format: "%u%n"
+
+  helpers:
+    submit:
+      create: "Crear %{model}"
+      update: "Actualizar %{model}"
+      submit: "Guardar %{model}"
+
+  views:
+    pagination:
+      first: "Primera"
+      last: "Última"
+      previous: "Anterior"
+      next: "Siguiente"
+      truncate: "..."
+
+  flash:
+    created: "%{resource} creado correctamente."
+    updated: "%{resource} actualizado correctamente."
+    deleted: "%{resource} eliminado correctamente."
+    error: "Ocurrió un error."
+  
+  simple_calendar:
+    previous: "<< "
+    next: " >>"
+    week: Semana
+    today: Hoy
